@@ -1,0 +1,11 @@
+partition,phone,expectedStatus
+Hợp lệ 10 số bắt đầu 0,0912345678,200
+Hợp lệ 11 số bắt đầu 0,09123456789,200
+Biên dưới -1: 9 số,091234567,400
+Biên trên +1: 12 số,091234567890,400
+Không bắt đầu bằng 0,9123456789,400
+Có chữ cái,0912abc678,400
+Có ký tự đặc biệt,0912-345-67,400
+Có khoảng trắng,0912 345 678,400
+Chuỗi rỗng,,400
+Bắt đầu +84,+84912345678,400

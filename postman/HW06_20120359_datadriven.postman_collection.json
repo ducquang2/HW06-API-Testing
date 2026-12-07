@@ -1,0 +1,136 @@
+{
+  "info": {
+    "name": "HW06_20120359 – Data-driven phone (API1)",
+    "description": "Chạy với data/api1-phone-partitions.csv. FR-04: phone bắt đầu bằng 0, 10–11 chữ số.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.add({ key: \"X-Student-Id\", value: pm.environment.get(\"studentId\") });",
+          "console.log(\"X-Student-Id:\", pm.environment.get(\"studentId\"));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "DD-PHONE PUT /api/users/me – phone theo data file",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const ID = 'DD-PHONE';",
+              "pm.variables.unset('setupError');",
+              "const env = (k) => pm.environment.get(k);",
+              "const send = (method, path, token, body, ctype) => new Promise((ok, fail) => {",
+              "  const header = [{ key: 'X-Student-Id', value: env('studentId') }];",
+              "  if (token) header.push({ key: 'Authorization', value: 'Bearer ' + token });",
+              "  const req = { url: env('baseUrl') + path, method, header };",
+              "  if (body !== undefined) {",
+              "    header.push({ key: 'Content-Type', value: ctype || 'application/json' });",
+              "    req.body = { mode: 'raw', raw: typeof body === 'string' ? body : JSON.stringify(body) };",
+              "  }",
+              "  pm.sendRequest(req, (err, res) => err ? fail(err) : ok(res));",
+              "});",
+              "const must = (res, codes, what) => {",
+              "  if (![].concat(codes).includes(res.code)) throw new Error(what + ': mong ' + codes + ', nhận ' + res.code + ' ' + res.text().slice(0, 120));",
+              "  return res;",
+              "};",
+              "const newUser = async (tag) => {",
+              "  const email = 'quang_nm_' + tag + '_' + Date.now() + '_' + Math.floor(Math.random() * 1000) + '@eshop.com';",
+              "  const pw = env('userPassword');",
+              "  const r = must(await send('POST', '/api/register', null, { name: 'Quang ' + tag, email, password: pw }), 200, 'register ' + tag);",
+              "  const l = must(await send('POST', '/api/login', null, { email, password: pw }), 200, 'login ' + tag);",
+              "  return { id: r.json().id, email, pw, token: l.json().token };",
+              "};",
+              "const login = (email, password) => send('POST', '/api/login', null, { email, password });",
+              "const B = { name: 'Quang Baseline', shipping_address: '227 Nguyen Van Cu, Q5', phone: '0901234567' };",
+              "const me = async (token) => must(await send('GET', '/api/users/me', token || env('userToken')), 200, 'GET /api/users/me').json() || {};",
+              "const t = (name, fn) => pm.test(ID + ' ' + name, fn);",
+              "(async () => {",
+              "  // mỗi vòng dùng 1 user mới, đặt phone ban đầu hợp lệ để biết dữ liệu có bị đổi không",
+              "  const u = await newUser('dd'); pm.variables.set('caseToken', u.token);",
+              "  must(await send('PUT', '/api/users/me', u.token, B), 200, 'PUT baseline');",
+              "})().catch(e => { pm.variables.set('setupError', String(e && e.message || e)); console.error(ID, 'setup lỗi:', String(e)); });"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const ID = 'DD-PHONE';",
+              "const env = (k) => pm.environment.get(k);",
+              "const send = (method, path, token, body, ctype) => new Promise((ok, fail) => {",
+              "  const header = [{ key: 'X-Student-Id', value: env('studentId') }];",
+              "  if (token) header.push({ key: 'Authorization', value: 'Bearer ' + token });",
+              "  const req = { url: env('baseUrl') + path, method, header };",
+              "  if (body !== undefined) {",
+              "    header.push({ key: 'Content-Type', value: ctype || 'application/json' });",
+              "    req.body = { mode: 'raw', raw: typeof body === 'string' ? body : JSON.stringify(body) };",
+              "  }",
+              "  pm.sendRequest(req, (err, res) => err ? fail(err) : ok(res));",
+              "});",
+              "const must = (res, codes, what) => {",
+              "  if (![].concat(codes).includes(res.code)) throw new Error(what + ': mong ' + codes + ', nhận ' + res.code + ' ' + res.text().slice(0, 120));",
+              "  return res;",
+              "};",
+              "const B = { name: 'Quang Baseline', shipping_address: '227 Nguyen Van Cu, Q5', phone: '0901234567' };",
+              "const me = async (token) => must(await send('GET', '/api/users/me', token || env('userToken')), 200, 'GET /api/users/me').json() || {};",
+              "const V = (k) => pm.variables.get(k);",
+              "const t = (name, fn) => pm.test(ID + ' ' + name, fn);",
+              "const status = (code) => t('status ' + code, () => pm.response.to.have.status(code));",
+              "const setupErr = pm.variables.get('setupError');",
+              "if (setupErr) {",
+              "  t('SETUP LỖI: ' + setupErr, () => { throw new Error(setupErr); });",
+              "} else {",
+              "  (async () => {",
+              "  const exp = Number(pm.iterationData.get('expectedStatus'));",
+              "  t('[' + pm.iterationData.get('partition') + '] status ' + exp, () => pm.response.to.have.status(exp));",
+              "  const p = await me(V('caseToken'));",
+              "  const want = exp === 200 ? String(pm.iterationData.get('phone')) : B.phone;",
+              "  t('GET /api/users/me phone = ' + want, () => pm.expect(p.phone).to.eql(want));",
+              "  })().catch(e => t('LỖI SCRIPT: ' + e.message, () => { throw e; }));",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{caseToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/users/me",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "me"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Quang DD\", \"shipping_address\": \"227 Nguyen Van Cu, Q5\", \"phone\": \"{{phone}}\"}"
+        }
+      }
+    }
+  ]
+}
