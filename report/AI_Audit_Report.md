@@ -41,3 +41,35 @@ I use AI tools for the following tasks
 - Prompt của tôi: "Cuối cùng là schema validation: kiểm tra cấu trúc response 200 và các response lỗi, Content-Type, kiểu dữ liệu, và GET /api/users/me sau khi update. Gộp hết vào một file CSV, ID dạng API1-AI-xx."
 - Output của AI (tóm tắt): 7 case API1-AI-45 → API1-AI-51: cấu trúc body 200/400/401 (JSON, có message/error, không lộ password/stack trace), schema GET /users/me sau update (id, name, email, phone, shipping_address, role, không có password), phone giữ kiểu string, Content-Type text/plain, JSON sai cú pháp → 400. Tổng file: 51 case.
 - Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
+
+### Lần 6 – Bước 1 (API 2, vòng 1): domain partitions cho GET /api/orders/my-orders
+- Tên AI tool: Claude Code (Claude Opus 5.5)
+- Ngày giờ: 2026-12-07 23:44
+- Mục đích: Sinh test case phân hoạch miền cho API xem lịch sử đơn hàng (FR-11) từ spec, dù API không có body/param.
+- Prompt của tôi: "Chuyển qua API 2 là GET /api/orders/my-orders (FR-11). API này không có body nên mình chia miền theo dữ liệu của user: chưa có đơn, có 1 đơn, nhiều đơn, đơn đang ở từng trạng thái, thứ tự trả về. Thêm mấy case gọi sai method POST/PUT/DELETE và gắn query param linh tinh nữa. Cột giữ y như file CSV API 1."
+- Output của AI (tóm tắt): 14 case API2-AI-01 → API2-AI-14 trong `testcases/api2-my-orders/ai-generated.csv`: user 0 đơn → `[]`, 1 đơn, 3 đơn; đơn ở từng status pending/confirmed/shipping/delivered/canceled và user có đủ 5 status; sắp xếp created_at giảm dần; POST/PUT/DELETE → 404 hoặc 405; query param thừa bị bỏ qua.
+- Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
+
+### Lần 7 – Bước 1 (API 2, vòng 2): state transitions FR-10 qua my-orders
+- Tên AI tool: Claude Code (Claude Opus 5.5)
+- Ngày giờ: 2026-12-07 23:44
+- Mục đích: Dùng my-orders làm điểm kiểm tra cho state machine đơn hàng FR-10 (setup bằng checkout, API admin đổi status và API hủy đơn).
+- Prompt của tôi: "Vòng này làm state machine FR-10 nha. Setup bằng POST /api/checkout, PUT /api/admin/orders/:id/status và PUT /api/orders/:id/cancel trong spec, xong gọi my-orders xem status có đúng không. Có cả đường đi hợp lệ pending → confirmed → shipping → delivered, hủy lúc pending/confirmed, và mấy trường hợp phải bị chặn như hủy khi đang shipping, canceled → delivered, nhảy cóc."
+- Output của AI (tóm tắt): 15 case API2-AI-15 → API2-AI-29: checkout → đơn pending xuất hiện; total_amount do backend tính (FR-08); admin đổi từng bước pending → confirmed → shipping → delivered; user hủy đơn pending/confirmed; hủy đơn shipping, delivered, hủy lại đơn canceled bị từ chối; admin chuyển canceled → delivered, delivered → pending, nhảy cóc pending → delivered/shipping, status lạ "refunded" bị từ chối và my-orders giữ nguyên status cũ.
+- Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
+
+### Lần 8 – Bước 1 (API 2, vòng 3): security cho GET /api/orders/my-orders
+- Tên AI tool: Claude Code (Claude Opus 5.5)
+- Ngày giờ: 2026-12-07 23:44
+- Mục đích: Sinh test case bảo mật theo SEC-02, SEC-03, SEC-05 và tách dữ liệu giữa các user (IDOR).
+- Prompt của tôi: "Tới phần bảo mật. Mình cần case về JWT (không có, sai, hết hạn, bị sửa), user A với user B có bị lẫn đơn không, thử nhét ?user_id= hay header để xem đơn người khác, SQLi qua query, rồi admin token gọi my-orders thì sao, user thường gọi API admin đổi status đơn của mình thì sao."
+- Output của AI (tóm tắt): 13 case API2-AI-30 → API2-AI-42: không token / token sai / hết hạn / bị sửa payload / thiếu "Bearer" → 401; user A và user B chỉ thấy đơn của mình; `?user_id=` và header `X-User-Id` của user B bị bỏ qua; SQLi `?user_id=1 OR 1=1`; admin token gọi my-orders chỉ thấy đơn của admin; user thường gọi API admin đổi status bị 403; user A hủy đơn của user B bị chặn.
+- Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
+
+### Lần 9 – Bước 1 (API 2, vòng 4): schema validation cho GET /api/orders/my-orders
+- Tên AI tool: Claude Code (Claude Opus 5.5)
+- Ngày giờ: 2026-12-07 23:44
+- Mục đích: Sinh test case kiểm tra cấu trúc response 200 và response lỗi, gộp toàn bộ case API 2 vào CSV.
+- Prompt của tôi: "Cuối là kiểm schema response: phải là mảng, mỗi đơn có id, total_amount, status, shipping_address, created_at, đúng kiểu, status nằm trong 5 giá trị của spec, không lộ dữ liệu người khác, và response lỗi trông thế nào. Gom chung vào file CSV của API 2, ID đánh API2-AI-xx."
+- Output của AI (tóm tắt): 8 case API2-AI-43 → API2-AI-50: Content-Type JSON và body là array; đủ 5 field bắt buộc; kiểu dữ liệu từng field; status thuộc tập 5 giá trị; không có password/token/dữ liệu user khác; user chưa có đơn trả `[]` chứ không phải null; body 401 không lộ stack trace; dữ liệu khớp với GET /api/orders/:id. Tổng file: 50 case.
+- Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
