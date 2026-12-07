@@ -185,3 +185,11 @@ I use AI tools for the following tasks
 - Prompt của tôi: "Viết pseudocode cho AI test generator dựa đúng quy trình mình đã làm: cắt spec theo endpoint, sinh 4 vòng domain/state/security/schema, validator tự kiểm rồi bắt AI sửa, người review gắn nhãn và thêm case, lỗi AI hay mắc thì đưa ngược vào prompt lần sau, rồi build collection Postman và chạy newman. Không vẽ sơ đồ, sơ đồ mình tự vẽ."
 - Output của AI (tóm tắt): `skill/pseudocode.md` gồm 7 khối hàm (parse_spec, build_prompt, generate + validate có vòng lặp tối đa 3 lần, human_review, build_collection, run) và bảng quyết định thiết kế. Luật validate lấy từ các lỗi AI thật ở bước audit (expected mơ hồ, giới hạn 255 tự bịa, case test sai API, thiếu kiểm tra dữ liệu không đổi).
 - Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
+
+### Lần 24 – Viết report chính, AI Critique và README
+- Tên AI tool: Claude Code (Claude Opus 5.5)
+- Ngày giờ: 2026-12-08 01:35
+- Mục đích: Gom kết quả các bước thành report chính, viết AI Critique 200–300 từ và viết lại README có bảng tự chấm + test summary theo mục 14, 15 của đề.
+- Prompt của tôi: "Viết report chính HW06 bằng tiếng Việt, ngắn, ưu tiên bảng: thông tin chung, quy trình, mỗi API một mục (hành vi thật, generate, audit, extend, execute, bug, state transition, API1 với API3 ghi N/A FR-10 và nói phần test thay thế), danh sách tính năng Postman có bằng chứng, anti-cheat, CI/CD, bug, agent skill, test summary, hạn chế. Số nào cũng phải lấy từ file trong repo, đừng bịa. Viết thêm AI Critique 200–300 từ trả lời 3 câu của đề, có ví dụ cụ thể trong bài. README thì có bảng tự chấm để trống cột tự chấm cho mình điền."
+- Output của AI (tóm tắt): `report/HW06_Report.md` (11 mục, số liệu lấy từ CSV audit/extend, `results/execution-summary.md`, `reports/newman/*.txt`, `report/bugs.md`, `report/CI_CD_Report.md`); `report/AI_Critique.md` (3 phần: AI sai/thiếu ở đâu – giới hạn 255 từ FR-15, sort created_at, expected "200 hoặc 400", test sai API, không phân biệt 401/403, bỏ sót GET /api/orders/:id không auth, race condition, token không bị thu hồi; vì sao bỏ sót; nguyên tắc rút ra); `README.md` viết lại với bảng tự chấm, test summary, link tài liệu, cách chạy.
+- Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
