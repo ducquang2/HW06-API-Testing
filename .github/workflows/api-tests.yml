@@ -17,7 +17,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: kqanGit/eshop-sut
-          ref: 7dc3e0d
+          ref: 7dc3e0d7417726872b2c58b3b7df7754c597f510
           path: sut
 
       - uses: actions/setup-node@v4
