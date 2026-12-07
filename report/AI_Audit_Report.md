@@ -169,3 +169,11 @@ I use AI tools for the following tasks
 - Prompt của tôi: "Làm workflow GitHub Actions: checkout eshop-sut đúng commit mình đã test, chạy backend, đợi server lên rồi chạy newman. Collection chính có nhiều case fail vì bug thật nên CI chỉ chạy các case đang pass, lọc theo 1 file danh sách ID, không được sửa expected. Tạo 1 commit pipeline xanh, 1 commit thêm đúng 1 case lộ bug cho pipeline đỏ, xong trả lại xanh. Viết CI/CD report ngắn có link commit và link run."
 - Output của AI (tóm tắt): Workflow `.github/workflows/api-tests.yml`, `postman/ci-cases.txt` (93 case), `postman/src/build-ci.js`. Lượt đầu đỏ do `actions/checkout` không nhận SHA rút gọn → sửa dùng SHA đầy đủ. Mẫu pass: `37d802d` (268/268 assertion). Mẫu fail: `369aae3` thêm API1-AI-35, đúng 1 assertion fail. Commit `116ca1a` trả lại xanh. Report ở `report/CI_CD_Report.md`.
 - Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
+
+### Lần 22 – Bước 5 (bug): tái hiện bug và log GitHub Issues
+- Tên AI tool: Claude Code (Claude Opus 5.5)
+- Ngày giờ: 2026-12-08 01:12
+- Mục đích: Gom các case FAIL thành bug, bỏ các bug đã có issue, tái hiện từng bug trên localhost để có ảnh đính kèm, log issue lên kqanGit/eshop-sut.
+- Prompt của tôi: "Từ danh sách case FAIL, gom thành bug theo nguyên nhân, đối chiếu issue đã có trên kqanGit/eshop-sut để không log trùng. Mỗi bug viết script tái hiện thật trên localhost (có header X-Student-Id), xuất ra ảnh để gắn vào issue, nhớ che đường dẫn máy mình. Issue viết theo format HW05: nhãn, môi trường, bước tái hiện, mong đợi, thực tế, dẫn chứng code, case Newman fail. Sau đó viết report/bugs.md."
+- Output của AI (tóm tắt): Từ 14 nhóm bỏ 4 nhóm trùng/không thuộc spec (trùng tên danh mục #47, danh mục mồ côi #49, biến thể role cùng nguyên nhân #5/#167, rate limit). `scripts/repro-bugs.py` tái hiện 10 bug, ảnh ở `evidence/bugs/`. Tạo issue #181–#190 (nhãn Quang, HW06). Viết `report/bugs.md` (10 bug mới + 8 nhóm bug cũ tham chiếu).
+- Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
