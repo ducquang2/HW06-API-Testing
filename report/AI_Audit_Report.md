@@ -177,3 +177,11 @@ I use AI tools for the following tasks
 - Prompt của tôi: "Từ danh sách case FAIL, gom thành bug theo nguyên nhân, đối chiếu issue đã có trên kqanGit/eshop-sut để không log trùng. Mỗi bug viết script tái hiện thật trên localhost (có header X-Student-Id), xuất ra ảnh để gắn vào issue, nhớ che đường dẫn máy mình. Issue viết theo format HW05: nhãn, môi trường, bước tái hiện, mong đợi, thực tế, dẫn chứng code, case Newman fail. Sau đó viết report/bugs.md."
 - Output của AI (tóm tắt): Từ 14 nhóm bỏ 4 nhóm trùng/không thuộc spec (trùng tên danh mục #47, danh mục mồ côi #49, biến thể role cùng nguyên nhân #5/#167, rate limit). `scripts/repro-bugs.py` tái hiện 10 bug, ảnh ở `evidence/bugs/`. Tạo issue #181–#190 (nhãn Quang, HW06). Viết `report/bugs.md` (10 bug mới + 8 nhóm bug cũ tham chiếu).
 - Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
+
+### Lần 23 – Agent Skill: viết pseudocode cho AI test generator
+- Tên AI tool: Claude Code (Claude Opus 5.5)
+- Ngày giờ: 2026-12-08 01:20
+- Mục đích: Viết pseudocode cho bộ sinh test case API bằng AI, khớp với các thành phần mình sẽ tự vẽ trong sơ đồ (Spec Parser, Prompt Builder, LLM Generator, Validator, Human Review, Collection Builder, Runner).
+- Prompt của tôi: "Viết pseudocode cho AI test generator dựa đúng quy trình mình đã làm: cắt spec theo endpoint, sinh 4 vòng domain/state/security/schema, validator tự kiểm rồi bắt AI sửa, người review gắn nhãn và thêm case, lỗi AI hay mắc thì đưa ngược vào prompt lần sau, rồi build collection Postman và chạy newman. Không vẽ sơ đồ, sơ đồ mình tự vẽ."
+- Output của AI (tóm tắt): `skill/pseudocode.md` gồm 7 khối hàm (parse_spec, build_prompt, generate + validate có vòng lặp tối đa 3 lần, human_review, build_collection, run) và bảng quyết định thiết kế. Luật validate lấy từ các lỗi AI thật ở bước audit (expected mơ hồ, giới hạn 255 tự bịa, case test sai API, thiếu kiểm tra dữ liệu không đổi).
+- Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
