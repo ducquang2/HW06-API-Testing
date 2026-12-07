@@ -1,0 +1,217 @@
+(node:32303) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+HW06_20120359 – Data-driven phone (API1)
+
+Iteration 1/10
+
+→ DD-PHONE PUT /api/users/me – phone theo data file
+  POST http://localhost:3000/api/register [200 OK, 318B, 16ms]
+  POST http://localhost:3000/api/login [200 OK, 665B, 2ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 3ms]
+  ✓  DD-PHONE [Hợp lệ 10 số bắt đầu 0] status 200
+  GET http://localhost:3000/api/users/me [200 OK, 505B, 2ms]
+  ✓  DD-PHONE GET /api/users/me phone = 912345678
+
+Iteration 2/10
+
+→ DD-PHONE PUT /api/users/me – phone theo data file
+  POST http://localhost:3000/api/register [200 OK, 318B, 3ms]
+  POST http://localhost:3000/api/login [200 OK, 665B, 2ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 3ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  ✓  DD-PHONE [Hợp lệ 11 số bắt đầu 0] status 200
+  GET http://localhost:3000/api/users/me [200 OK, 506B, 1ms]
+  ✓  DD-PHONE GET /api/users/me phone = 9123456789
+
+Iteration 3/10
+
+→ DD-PHONE PUT /api/users/me – phone theo data file
+  POST http://localhost:3000/api/register [200 OK, 318B, 6ms]
+  POST http://localhost:3000/api/login [200 OK, 665B, 1ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 3ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  1. DD-PHONE [Biên dưới -1: 9 số] status 400
+  GET http://localhost:3000/api/users/me [200 OK, 504B, 3ms]
+  2. DD-PHONE GET /api/users/me phone = 0901234567
+
+Iteration 4/10
+
+→ DD-PHONE PUT /api/users/me – phone theo data file
+  POST http://localhost:3000/api/register [200 OK, 318B, 4ms]
+  POST http://localhost:3000/api/login [200 OK, 665B, 3ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  3. DD-PHONE [Biên trên +1: 12 số] status 400
+  GET http://localhost:3000/api/users/me [200 OK, 507B, 2ms]
+  4. DD-PHONE GET /api/users/me phone = 0901234567
+
+Iteration 5/10
+
+→ DD-PHONE PUT /api/users/me – phone theo data file
+  POST http://localhost:3000/api/register [200 OK, 318B, 5ms]
+  POST http://localhost:3000/api/login [200 OK, 665B, 1ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 3ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  5. DD-PHONE [Không bắt đầu bằng 0] status 400
+  GET http://localhost:3000/api/users/me [200 OK, 506B, 2ms]
+  6. DD-PHONE GET /api/users/me phone = 0901234567
+
+Iteration 6/10
+
+→ DD-PHONE PUT /api/users/me – phone theo data file
+  POST http://localhost:3000/api/register [200 OK, 318B, 5ms]
+  POST http://localhost:3000/api/login [200 OK, 665B, 2ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 6ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  7. DD-PHONE [Có chữ cái] status 400
+  GET http://localhost:3000/api/users/me [200 OK, 506B, 3ms]
+  8. DD-PHONE GET /api/users/me phone = 0901234567
+
+Iteration 7/10
+
+→ DD-PHONE PUT /api/users/me – phone theo data file
+  POST http://localhost:3000/api/register [200 OK, 318B, 3ms]
+  POST http://localhost:3000/api/login [200 OK, 665B, 4ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  9. DD-PHONE [Có ký tự đặc biệt] status 400
+  GET http://localhost:3000/api/users/me [200 OK, 507B, 3ms]
+ 10. DD-PHONE GET /api/users/me phone = 0901234567
+
+Iteration 8/10
+
+→ DD-PHONE PUT /api/users/me – phone theo data file
+  POST http://localhost:3000/api/register [200 OK, 318B, 6ms]
+  POST http://localhost:3000/api/login [200 OK, 665B, 2ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+ 11. DD-PHONE [Có khoảng trắng] status 400
+  GET http://localhost:3000/api/users/me [200 OK, 508B, 2ms]
+ 12. DD-PHONE GET /api/users/me phone = 0901234567
+
+Iteration 9/10
+
+→ DD-PHONE PUT /api/users/me – phone theo data file
+  POST http://localhost:3000/api/register [200 OK, 318B, 5ms]
+  POST http://localhost:3000/api/login [200 OK, 665B, 2ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 3ms]
+ 13. DD-PHONE [Chuỗi rỗng] status 400
+  GET http://localhost:3000/api/users/me [200 OK, 496B, 2ms]
+ 14. DD-PHONE GET /api/users/me phone = 0901234567
+
+Iteration 10/10
+
+→ DD-PHONE PUT /api/users/me – phone theo data file
+  POST http://localhost:3000/api/register [200 OK, 318B, 5ms]
+  POST http://localhost:3000/api/login [200 OK, 665B, 2ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 3ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+ 15. DD-PHONE [Bắt đầu +84] status 400
+  GET http://localhost:3000/api/users/me [200 OK, 507B, 2ms]
+ 16. DD-PHONE GET /api/users/me phone = 0901234567
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │              10 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              50 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              10 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              20 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              20 │              16 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 422ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 7.42kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 3ms [min: 1ms, max: 16ms, s.d.: 2ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                     [39m
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 01.  AssertionError  DD-PHONE [Biên dưới -1: 9 số] status 400                   
+      iteration: 3    expected response to have status code 400 but got 200      
+                      at assertion:0 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 02.  AssertionError  DD-PHONE GET /api/users/me phone = 0901234567              
+      iteration: 3    expected '91234567' to deeply equal '0901234567'           
+                      at assertion:1 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 03.  AssertionError  DD-PHONE [Biên trên +1: 12 số] status 400                  
+      iteration: 4    expected response to have status code 400 but got 200      
+                      at assertion:0 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 04.  AssertionError  DD-PHONE GET /api/users/me phone = 0901234567              
+      iteration: 4    expected '91234567890' to deeply equal '0901234567'        
+                      at assertion:1 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 05.  AssertionError  DD-PHONE [Không bắt đầu bằng 0] status 400                 
+      iteration: 5    expected response to have status code 400 but got 200      
+                      at assertion:0 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 06.  AssertionError  DD-PHONE GET /api/users/me phone = 0901234567              
+      iteration: 5    expected '9123456789' to deeply equal '0901234567'         
+                      at assertion:1 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 07.  AssertionError  DD-PHONE [Có chữ cái] status 400                           
+      iteration: 6    expected response to have status code 400 but got 200      
+                      at assertion:0 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 08.  AssertionError  DD-PHONE GET /api/users/me phone = 0901234567              
+      iteration: 6    expected '0912abc678' to deeply equal '0901234567'         
+                      at assertion:1 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 09.  AssertionError  DD-PHONE [Có ký tự đặc biệt] status 400                    
+      iteration: 7    expected response to have status code 400 but got 200      
+                      at assertion:0 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 10.  AssertionError  DD-PHONE GET /api/users/me phone = 0901234567              
+      iteration: 7    expected '0912-345-67' to deeply equal '0901234567'        
+                      at assertion:1 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 11.  AssertionError  DD-PHONE [Có khoảng trắng] status 400                      
+      iteration: 8    expected response to have status code 400 but got 200      
+                      at assertion:0 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 12.  AssertionError  DD-PHONE GET /api/users/me phone = 0901234567              
+      iteration: 8    expected '0912 345 678' to deeply equal '0901234567'       
+                      at assertion:1 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 13.  AssertionError  DD-PHONE [Chuỗi rỗng] status 400                           
+      iteration: 9    expected response to have status code 400 but got 200      
+                      at assertion:0 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 14.  AssertionError  DD-PHONE GET /api/users/me phone = 0901234567              
+      iteration: 9    expected '' to deeply equal '0901234567'                   
+                      at assertion:1 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 15.  AssertionError  DD-PHONE [Bắt đầu +84] status 400                          
+      iteration: 10   expected response to have status code 400 but got 200      
+                      at assertion:0 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
+[90m     [39m[90m                [39m[90m                                                            [39m
+ 16.  AssertionError  DD-PHONE GET /api/users/me phone = 0901234567              
+      iteration: 10   expected '84912345678' to deeply equal '0901234567'        
+                      at assertion:1 in test-script                              
+                      inside "DD-PHONE PUT /api/users/me – phone theo data file" 
