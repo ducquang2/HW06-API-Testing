@@ -73,3 +73,35 @@ I use AI tools for the following tasks
 - Prompt của tôi: "Cuối là kiểm schema response: phải là mảng, mỗi đơn có id, total_amount, status, shipping_address, created_at, đúng kiểu, status nằm trong 5 giá trị của spec, không lộ dữ liệu người khác, và response lỗi trông thế nào. Gom chung vào file CSV của API 2, ID đánh API2-AI-xx."
 - Output của AI (tóm tắt): 8 case API2-AI-43 → API2-AI-50: Content-Type JSON và body là array; đủ 5 field bắt buộc; kiểu dữ liệu từng field; status thuộc tập 5 giá trị; không có password/token/dữ liệu user khác; user chưa có đơn trả `[]` chứ không phải null; body 401 không lộ stack trace; dữ liệu khớp với GET /api/orders/:id. Tổng file: 50 case.
 - Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
+
+### Lần 10 – Bước 1 (API 3, vòng 1): domain partitions cho POST /api/categories
+- Tên AI tool: Claude Code (Claude Opus 5.5)
+- Ngày giờ: 2026-12-07 23:47
+- Mục đích: Sinh test case phân hoạch miền cho field `name` và body của API tạo danh mục (FR-14, Web Admin) từ tài liệu spec.
+- Prompt của tôi: "Giờ làm API 3 là POST /api/categories (FR-14, chỉ admin). Bạn liệt kê giúp mình các lớp giá trị cho field name: tên bình thường, tên đã tồn tại, chuỗi rỗng, toàn dấu cách, không gửi key name, name là số/null/true/mảng/object, dài 255 với 256 trở lên, tiếng Việt có dấu, ký tự đặc biệt, có dấu cách ở đầu cuối. Thêm body {} và body không phải JSON. Expected lấy theo FR-14 với spec, file CSV cùng cột với 2 API trước."
+- Output của AI (tóm tắt): 21 case API3-AI-01 → API3-AI-21 trong `testcases/api3-categories/ai-generated.csv`: tên hợp lệ, 1 ký tự, tiếng Việt có dấu, ký tự đặc biệt → 201; trùng tên và trùng khác hoa/thường → 409; rỗng, toàn khoảng trắng, thiếu key, `{}`, số 123, null, boolean, mảng, object → 400; 255 ký tự → 201, 256 và 1000 ký tự → 400; khoảng trắng đầu/cuối được trim; body text/plain và JSON sai cú pháp → 400.
+- Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
+
+### Lần 11 – Bước 1 (API 3, vòng 2): state transitions cho POST /api/categories
+- Tên AI tool: Claude Code (Claude Opus 5.5)
+- Ngày giờ: 2026-12-07 23:47
+- Mục đích: Sinh test case theo vòng đời danh mục và trạng thái phiên/token của admin.
+- Prompt của tôi: "Qua state transition của danh mục: tạo xong thì GET /api/categories phải thấy, tạo lại tên đó thì bị chặn, sửa tên hoặc xóa rồi tạo lại tên cũ được không. Thêm phần đổi phiên: đang dùng token admin rồi đổi sang token user, với token cấp lúc còn là admin nhưng sau đó bị hạ quyền. FR-10 không dính tới API này thì ghi N/A thôi."
+- Output của AI (tóm tắt): 8 case API3-AI-22 → API3-AI-29: tạo xong GET thấy danh mục; tạo lại cùng tên → 409 và chỉ còn 1 bản ghi; xóa rồi tạo lại → 201 id mới; đổi tên rồi tạo lại tên cũ → 201; tạo lỗi không làm đổi danh sách; chuyển từ token admin sang token user → 403; token cũ của tài khoản đã bị hạ quyền → 403; token admin hết hạn → 401. Ghi chú: state machine đơn hàng (FR-10) N/A cho endpoint này.
+- Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
+
+### Lần 12 – Bước 1 (API 3, vòng 3): security cho POST /api/categories
+- Tên AI tool: Claude Code (Claude Opus 5.5)
+- Ngày giờ: 2026-12-07 23:47
+- Mục đích: Sinh test case bảo mật theo SEC-02, SEC-03, SEC-04, SEC-05 và mass assignment.
+- Prompt của tôi: "Phần security cho API 3 nè: không gửi JWT, JWT sai hoặc bị sửa, user thường test@eshop.com gọi tạo danh mục (SEC-03), name chứa script XSS, name chứa SQLi, và gửi kèm id, created_at, role trong body xem có bị nhận không."
+- Output của AI (tóm tắt): 14 case API3-AI-30 → API3-AI-43: không token / token sai / token bị sửa payload / thiếu "Bearer" → 401; user thường, user mới đăng ký, user gửi kèm `role: admin` trong body hoặc header `X-Role: admin` → 403; XSS `<script>` và `<img onerror>` lưu dạng text, UI phải escape; SQLi `' OR 1=1--` và `DROP TABLE` lưu nguyên chuỗi, bảng không bị ảnh hưởng; field thừa `id`, `created_at` bị bỏ qua.
+- Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
+
+### Lần 13 – Bước 1 (API 3, vòng 4): schema validation cho POST /api/categories
+- Tên AI tool: Claude Code (Claude Opus 5.5)
+- Ngày giờ: 2026-12-07 23:47
+- Mục đích: Sinh test case kiểm tra cấu trúc response thành công/lỗi và danh sách sau khi tạo, gộp toàn bộ case API 3 vào CSV.
+- Prompt của tôi: "Vòng cuối check schema: tạo thành công phải trả id kiểu số và name đúng cái mình gửi, lỗi 400/401/403 phải có message lỗi, Content-Type là JSON, GET /api/categories trả mảng có danh mục vừa tạo đúng cấu trúc. Gom tất cả vào testcases/api3-categories/ai-generated.csv, ID API3-AI-xx."
+- Output của AI (tóm tắt): 7 case API3-AI-44 → API3-AI-50: response 201 có id (number) và name (string) khớp body; Content-Type application/json; body 400/401/403 có error/message, không lộ stack trace; GET /api/categories trả mảng có danh mục mới đúng id/name; field thừa không được lưu. Tổng file: 50 case.
+- Tôi đã review / sửa gì: _(sinh viên điền sau khi review)_
