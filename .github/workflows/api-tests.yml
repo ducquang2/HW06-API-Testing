@@ -1,0 +1,51 @@
+name: API tests (Newman)
+
+on:
+  push:
+    branches: [main]
+    paths: ['postman/**', '.github/workflows/**']
+  workflow_dispatch:
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo bài làm
+        uses: actions/checkout@v4
+
+      - name: Checkout SUT (eshop-sut, đúng commit đã test)
+        uses: actions/checkout@v4
+        with:
+          repository: kqanGit/eshop-sut
+          ref: 7dc3e0d
+          path: sut
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Khởi động backend
+        working-directory: sut/backend
+        run: |
+          npm ci
+          nohup node server.js > ../../backend.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/api/categories > /dev/null && exit 0; sleep 1; done
+          cat ../../backend.log; exit 1
+
+      - name: Cài newman
+        run: npm ci
+
+      - name: Chạy Newman (collection CI)
+        run: |
+          npx newman run postman/HW06_20120359_ci.postman_collection.json \
+            -e postman/HW06_local.postman_environment.json \
+            -r cli,htmlextra --reporter-htmlextra-export newman-ci-report.html
+
+      - name: Lưu report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-ci-report
+          path: |
+            newman-ci-report.html
+            backend.log
