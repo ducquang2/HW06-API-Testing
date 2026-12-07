@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#1e1e1e;color:#ddd;font:14px/1.5 Menlo,monospace;padding:20px;width:1100px">
+<div style="color:#fff;font:bold 17px -apple-system,sans-serif;margin-bottom:4px">Token cũ vẫn hợp lệ sau khi xóa user hoặc reset mật khẩu</div>
+<div style="color:#9aa;font:13px -apple-system,sans-serif;margin-bottom:12px">Tái hiện trên http://localhost:3000 · header X-Student-Id: 20120359 · 2026-12-08 01:10 · Case Newman FAIL: API2-EXT-06, API2-EXT-07, API1-AI-30</div>
+<pre style="white-space:pre-wrap;margin:0">$ DELETE /api/admin/users/60 (Bearer eyJhbGciOiJI…)
+→ 200 {&quot;message&quot;:&quot;User deleted&quot;}
+$ GET /api/orders/my-orders (Bearer eyJhbGciOiJI…)
+→ 200 [{&quot;id&quot;:77,&quot;user_id&quot;:60,&quot;total_amount&quot;:200000,&quot;status&quot;:&quot;pending&quot;,&quot;shipping_address&quot;:&quot;227 Nguyen Van Cu&quot;,&quot;created_at&quot;:&quot;2026-12-07 18:10:32&quot;}]
+# → user đã bị xóa vẫn dùng token cũ được (mong 401)
+$ POST /api/forgot-password (không token)
+  body: {&quot;email&quot;: &quot;quang_bug_b8b_1796667032172@eshop.com&quot;}
+→ 200 {&quot;message&quot;:&quot;Mã đặt lại mật khẩu đã được tạo&quot;,&quot;resetToken&quot;:&quot;1211&quot;}
+$ POST /api/reset-password (không token)
+  body: {&quot;email&quot;: &quot;quang_bug_b8b_1796667032172@eshop.com&quot;, &quot;resetToken&quot;: &quot;1211&quot;, &quot;newPassword&quot;: &quot;QuangNew123!&quot;}
+→ 200 {&quot;message&quot;:&quot;Password reset successfully&quot;}
+$ GET /api/orders/my-orders (Bearer eyJhbGciOiJI…)
+→ 200 [{&quot;id&quot;:78,&quot;user_id&quot;:61,&quot;total_amount&quot;:200000,&quot;status&quot;:&quot;pending&quot;,&quot;shipping_address&quot;:&quot;227 Nguyen Van Cu&quot;,&quot;created_at&quot;:&quot;2026-12-07 18:10:32&quot;}]
+# → sau khi đổi mật khẩu, token cũ vẫn dùng được (mong 401)</pre></body>

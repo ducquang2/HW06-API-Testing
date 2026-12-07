@@ -1,0 +1,5 @@
+$ GET /api/orders/76 (không token)
+→ 200 {"id":76,"user_id":58,"total_amount":200000,"status":"pending","shipping_address":"227 Nguyen Van Cu","created_at":"2026-12-07 18:10:32"}
+$ GET /api/orders/76 (Bearer eyJhbGciOiJI…)
+→ 200 {"id":76,"user_id":58,"total_amount":200000,"status":"pending","shipping_address":"227 Nguyen Van Cu","created_at":"2026-12-07 18:10:32"}
+# → không token và token user B đều đọc được đơn của A (mong 401 / 403-404)

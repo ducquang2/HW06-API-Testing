@@ -1,0 +1,14 @@
+$ DELETE /api/admin/users/60 (Bearer eyJhbGciOiJI…)
+→ 200 {"message":"User deleted"}
+$ GET /api/orders/my-orders (Bearer eyJhbGciOiJI…)
+→ 200 [{"id":77,"user_id":60,"total_amount":200000,"status":"pending","shipping_address":"227 Nguyen Van Cu","created_at":"2026-12-07 18:10:32"}]
+# → user đã bị xóa vẫn dùng token cũ được (mong 401)
+$ POST /api/forgot-password (không token)
+  body: {"email": "quang_bug_b8b_1796667032172@eshop.com"}
+→ 200 {"message":"Mã đặt lại mật khẩu đã được tạo","resetToken":"1211"}
+$ POST /api/reset-password (không token)
+  body: {"email": "quang_bug_b8b_1796667032172@eshop.com", "resetToken": "1211", "newPassword": "QuangNew123!"}
+→ 200 {"message":"Password reset successfully"}
+$ GET /api/orders/my-orders (Bearer eyJhbGciOiJI…)
+→ 200 [{"id":78,"user_id":61,"total_amount":200000,"status":"pending","shipping_address":"227 Nguyen Van Cu","created_at":"2026-12-07 18:10:32"}]
+# → sau khi đổi mật khẩu, token cũ vẫn dùng được (mong 401)

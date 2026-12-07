@@ -1,0 +1,9 @@
+$ PUT /api/orders/74/cancel (Bearer eyJhbGciOiJI…)
+→ 200 {"message":"Order canceled successfully"}
+# Admin chuyển đơn đã hủy sang delivered:
+$ PUT /api/admin/orders/74/status (Bearer eyJhbGciOiJI…)
+  body: {"status": "delivered"}
+→ 200 {"message":"Order status updated"}
+$ GET /api/orders/my-orders (Bearer eyJhbGciOiJI…)
+→ 200 [{"id":74,"user_id":56,"total_amount":200000,"status":"delivered","shipping_address":"227 Nguyen Van Cu","created_at":"2026-12-07 18:10:32"}]
+# → mong 400, nhưng 200 và đơn thành delivered

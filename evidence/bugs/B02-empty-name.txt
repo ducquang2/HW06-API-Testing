@@ -1,0 +1,9 @@
+$ PUT /api/users/me (Bearer eyJhbGciOiJI…)
+  body: {"name": "", "shipping_address": "123 Le Loi", "phone": "0912345678"}
+→ 200 {"message":"Profile updated"}
+$ PUT /api/users/me (Bearer eyJhbGciOiJI…)
+  body: {"name": "   ", "shipping_address": "123 Le Loi", "phone": "0912345678"}
+→ 200 {"message":"Profile updated"}
+$ GET /api/users/me (Bearer eyJhbGciOiJI…)
+→ 200 {"id":54,"name":"   ","email":"quang_bug_b2_1796667032101@eshop.com","password":"Quang1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":"123 Le Loi","phone":"0912345678"}
+# → mong 400, nhưng 200 và name lưu '   '

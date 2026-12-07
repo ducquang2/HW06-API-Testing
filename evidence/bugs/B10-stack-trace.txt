@@ -1,0 +1,21 @@
+$ POST /api/categories (Bearer eyJhbGciOiJI…)
+  body: name=QTEST-form
+→ 500 <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>TypeError: Cannot destructure property &#39;name&#39; of &#39;req.body&#39; as it is undefined.<br> &nbsp; &nbsp;at ~/Documents/hcmus/ktpm/HW02/eshop-sut/backend/server.js:250:11<br> …
+$ PUT /api/users/me (Bearer eyJhbGciOiJI…)
+  body: {"name": "abc"
+→ 400 <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>SyntaxError: Expected &#39;,&#39; or &#39;}&#39; after property value in JSON at position 14 (line 1 column 15)<br> &nbsp; &nbsp;at JSON.parse (&lt;anonymous&gt;)<br> &nbsp; &nbsp;at parse (/Users…
+# → trả trang HTML có stack trace và đường dẫn file trên server (mong 400 JSON gọn)

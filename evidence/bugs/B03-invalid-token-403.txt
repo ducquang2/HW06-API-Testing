@@ -1,0 +1,8 @@
+$ GET /api/users/me (Bearer abc.def.ghi…)
+→ 403 {"error":"Forbidden"}
+$ GET /api/orders/my-orders (Bearer abc.def.ghi…)
+→ 403 {"error":"Forbidden"}
+$ POST /api/categories (Bearer abc.def.ghi…)
+  body: {"name": "x"}
+→ 403 {"error":"Forbidden"}
+# → cả 3 trả 403 Forbidden; token không hợp lệ phải là 401 Unauthorized

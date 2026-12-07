@@ -1,0 +1,24 @@
+<!doctype html><meta charset=utf-8><body style="margin:0;background:#1e1e1e;color:#ddd;font:14px/1.5 Menlo,monospace;padding:20px;width:1100px">
+<div style="color:#fff;font:bold 17px -apple-system,sans-serif;margin-bottom:4px">Body sai định dạng trả 500/400 kèm stack trace</div>
+<div style="color:#9aa;font:13px -apple-system,sans-serif;margin-bottom:12px">Tái hiện trên http://localhost:3000 · header X-Student-Id: 20120359 · 2026-12-08 01:10 · Case Newman FAIL: API1-AI-51, API3-AI-20, API3-AI-21, API3-EXT-03</div>
+<pre style="white-space:pre-wrap;margin:0">$ POST /api/categories (Bearer eyJhbGciOiJI…)
+  body: name=QTEST-form
+→ 500 &lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Error&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;pre&gt;TypeError: Cannot destructure property &amp;#39;name&amp;#39; of &amp;#39;req.body&amp;#39; as it is undefined.&lt;br&gt; &amp;nbsp; &amp;nbsp;at ~/Documents/hcmus/ktpm/HW02/eshop-sut/backend/server.js:250:11&lt;br&gt; …
+$ PUT /api/users/me (Bearer eyJhbGciOiJI…)
+  body: {&quot;name&quot;: &quot;abc&quot;
+→ 400 &lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Error&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;pre&gt;SyntaxError: Expected &amp;#39;,&amp;#39; or &amp;#39;}&amp;#39; after property value in JSON at position 14 (line 1 column 15)&lt;br&gt; &amp;nbsp; &amp;nbsp;at JSON.parse (&amp;lt;anonymous&amp;gt;)&lt;br&gt; &amp;nbsp; &amp;nbsp;at parse (/Users…
+# → trả trang HTML có stack trace và đường dẫn file trên server (mong 400 JSON gọn)</pre></body>

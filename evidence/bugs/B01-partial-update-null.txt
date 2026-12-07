@@ -1,0 +1,10 @@
+$ PUT /api/users/me (Bearer eyJhbGciOiJI…)
+  body: {"name": "Nguyen Van A", "shipping_address": "123 Le Loi", "phone": "0912345678"}
+→ 200 {"message":"Profile updated"}
+# Chỉ gửi phone:
+$ PUT /api/users/me (Bearer eyJhbGciOiJI…)
+  body: {"phone": "0987654321"}
+→ 200 {"message":"Profile updated"}
+$ GET /api/users/me (Bearer eyJhbGciOiJI…)
+→ 200 {"id":53,"name":null,"email":"quang_bug_b1_1796667032085@eshop.com","password":"Quang1234!","role":"user","login_attempts":0,"locked_until":null,"reset_token":null,"shipping_address":null,"phone":"0987654321"}
+# → name và shipping_address bị ghi thành null
