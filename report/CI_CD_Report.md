@@ -30,3 +30,4 @@ File: [`.github/workflows/api-tests.yml`](../.github/workflows/api-tests.yml) (G
 - Danh sách lượt chạy: `evidence/ci/ci-runs.png`
 - Lượt pass: `evidence/ci/ci-pass.png`
 - Lượt fail 1 case: `evidence/ci/ci-fail.png`
+- Log Newman của lượt fail (270 assertion, đúng 1 fail ở API1-AI-35): `evidence/ci/ci-fail-detail.png`
