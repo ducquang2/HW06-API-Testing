@@ -17,11 +17,11 @@
 
 | STT | Tiêu chí | Điểm | Tự chấm |
 |---|---|---|---|
-| 1 | API 1 — full pipeline (generate + audit + extend + execute + bugs) | 30 | __ |
-| 2 | API 2 — full pipeline (same criteria) | 30 | __ |
-| 3 | API 3 — full pipeline (same criteria) | 30 | __ |
-| 4 | Agent Skills (AI-driven test generator) | 10 | __ |
-| | **Tổng** | **100** | __ |
+| 1 | API 1 — full pipeline (generate + audit + extend + execute + bugs) | 30 | 30 |
+| 2 | API 2 — full pipeline (same criteria) | 30 | 30 |
+| 3 | API 3 — full pipeline (same criteria) | 30 | 30 |
+| 4 | Agent Skills (AI-driven test generator) | 10 | 5 |
+| | **Tổng** | **100** | **95** |
 
 ## Test summary
 
@@ -50,7 +50,7 @@
 | Test case Excel | [`testcases/20120359_HW06_TestCases.xlsx`](testcases/20120359_HW06_TestCases.xlsx) |
 | Kết quả chạy | [`results/execution-summary.md`](results/execution-summary.md) |
 | Newman report HTML | [`reports/newman/`](reports/newman/) |
-| Pseudocode + sơ đồ Agent Skill | [`skill/`](skill/) |
+| Pseudocode Agent Skill (không có sơ đồ) | [`skill/`](skill/) |
 | Ảnh bằng chứng (Postman, CI, bug, issues) | [`evidence/`](evidence/) |
 
 ## Cấu trúc thư mục
@@ -63,7 +63,7 @@ data/           file CSV cho data-driven
 reports/newman/ output CLI + HTML của Newman
 results/        tổng hợp kết quả chạy
 report/         report chính, AI audit, critique, CI/CD, bug
-skill/          pseudocode + sơ đồ AI test generator
+skill/          pseudocode AI test generator
 scripts/        script tái hiện bug, chuyển CSV sang Excel
 evidence/       ảnh chụp
 .github/        workflow GitHub Actions

@@ -1,6 +1,6 @@
 # AI-driven API Test Generator – Pseudocode
 
-Mỗi khối dưới đây ứng với 1 thành phần trong sơ đồ `skill/diagram.png`. Quy trình lấy từ cách em đã làm ở Bước 1–4 của bài: sinh từng vòng (không 1 prompt chung), tự kiểm, người review, rồi mới chuyển sang Postman.
+Mỗi khối dưới đây là 1 thành phần của bộ sinh test. Quy trình lấy từ cách em đã làm ở Bước 1–4 của bài: sinh từng vòng (không 1 prompt chung), tự kiểm, người review, rồi mới chuyển sang Postman.
 
 ## 0. Đầu vào / đầu ra
 

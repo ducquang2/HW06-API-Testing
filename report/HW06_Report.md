@@ -309,9 +309,7 @@ Thiết kế dựa đúng quy trình em đã làm, gồm 7 thành phần:
 
 Pseudocode: [`skill/pseudocode.md`](../skill/pseudocode.md).
 
-Sơ đồ: `skill/diagram.png` (sinh viên tự vẽ).
-
-![Sơ đồ AI test generator](../skill/diagram.png)
+Không nộp sơ đồ (đề yêu cầu tự vẽ), nên phần Agent Skill tự trừ một nửa điểm.
 
 ## 9. Test summary
 
