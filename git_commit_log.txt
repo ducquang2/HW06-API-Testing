@@ -1,3 +1,5 @@
+80757dc fix(newman): che đường dẫn máy trong stack trace của report HTML
+aca02b1 docs(setup): cập nhật git commit log
 f3a37e5 docs(report): xuất PDF report chính, AI Critique, AI Audit
 9fef3f2 docs(report): bỏ sơ đồ Agent Skill, điền bảng tự chấm 95
 50b5cdb docs(audit): điền phần review cho Lần 1–24
