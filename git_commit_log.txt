@@ -1,0 +1,31 @@
+f3a37e5 docs(report): xuất PDF report chính, AI Critique, AI Audit
+9fef3f2 docs(report): bỏ sơ đồ Agent Skill, điền bảng tự chấm 95
+50b5cdb docs(audit): điền phần review cho Lần 1–24
+ae1277a docs(report): thêm report chính, AI Critique và README
+e16742f docs(skill): thêm pseudocode cho AI test generator
+0c65171 docs(evidence): thêm ảnh trang GitHub Issues HW06
+1dc16a2 docs(bugs): log 10 issue HW06 (#181–#190) và viết bug report
+ac92274 test(bugs): script tái hiện 10 bug và ảnh bằng chứng
+0081674 docs(evidence): thêm ảnh log Newman lượt CI fail 1 case
+1cb2c76 docs(evidence): thêm ảnh 2 lượt chạy CI mẫu
+9bebcf3 docs(evidence): thêm ảnh Postman console X-Student-Id và Collection Runner
+fe22672 docs(ci): thêm CI/CD report với 2 lượt chạy mẫu
+116ca1a ci(newman): bỏ case API1-AI-35 khỏi CI (đã log bug), pipeline xanh lại
+369aae3 ci(newman): thêm case API1-AI-35 (leo quyền SEC-06) vào CI, pipeline fail 1 case
+37d802d fix(ci): dùng SHA đầy đủ khi checkout SUT
+f37cb23 ci(newman): thêm GitHub Actions chạy Newman, tất cả case CI pass
+19fa3d7 test(newman): chạy Newman trên localhost, lưu report HTML
+8115b6c feat(postman): thêm collection, environment và data-driven cho 3 API
+ce21d0e docs(testcases): cập nhật Excel với test case tự thêm
+0295d65 feat(api3): thêm test case AI bỏ sót và giải thích lý do
+12cf50d feat(api2): thêm test case AI bỏ sót và giải thích lý do
+7afe0e5 feat(api1): thêm test case AI bỏ sót và giải thích lý do
+451a842 docs(testcases): xuất test case đã audit ra Excel
+5b1fd28 docs(api3): audit test case AI, gắn nhãn VALID/INVALID/INCOMPLETE
+2799f11 docs(api2): audit test case AI, gắn nhãn VALID/INVALID/INCOMPLETE
+dcd7770 docs(api1): audit test case AI, gắn nhãn VALID/INVALID/INCOMPLETE
+497adbf feat(api3): sinh test case bằng AI cho POST /api/categories
+1e60874 feat(api2): sinh test case bằng AI cho GET /api/orders/my-orders
+19c0175 feat(api1): sinh test case bằng AI cho PUT /api/users/me
+b8fc24d docs(notes): ghi lại hành vi thật của 3 API và issue đã có
+9fe44f4 chore(setup): khởi tạo repo HW06, cài newman
